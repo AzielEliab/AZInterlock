@@ -1,0 +1,10 @@
+{
+  "slug": "azinterlock",
+  "name": "AZInterlock",
+  "status": "not_registered",
+  "op": "compare-claims",
+  "mode": "read_only_preview",
+  "source": "review_required",
+  "worker": null,
+  "suggested_bucket": "lock"
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AZInterlock compare-claims v0.1 draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "leftDomain",
+    "rightDomain",
+    "leftSubject",
+    "rightSubject"
+  ],
+  "properties": {
+    "leftDomain": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*(?![\\s\\S])",
+      "maxLength": 96
+    },
+    "rightDomain": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*(?![\\s\\S])",
+      "maxLength": 96
+    },
+    "leftSubject": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])",
+      "maxLength": 71
+    },
+    "rightSubject": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])",
+      "maxLength": 71
+    }
+  }
+}
