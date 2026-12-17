@@ -4,14 +4,13 @@ compatibility_date = "2026-12-17"
 workers_dev = true
 account_id = "ac575a9b822bea2bed97d0ab73aed238"
 
-# Placeholder id. Before deploy, create a NEW KV namespace titled
-# AZINTERLOCK_DOWNLOADS and replace this id. Do not reuse another
-# product's namespace id. This repository does not deploy and does not
-# provision KV. Local `wrangler dev` and the node tests simulate DOWNLOADS
-# and do not need the live id.
+# Live id for the KV namespace titled AZINTERLOCK_DOWNLOADS.
+# Do not reuse another product's namespace id. This repository does not
+# deploy and does not provision KV. Local `wrangler dev` and the node tests
+# simulate DOWNLOADS and do not need the live id.
 [[kv_namespaces]]
 binding = "DOWNLOADS"
-id = "00000000000000000000000000000000"
+id = "68972a48680445918770eae9f8d51beb"
 
 [assets]
 directory = "./public"
