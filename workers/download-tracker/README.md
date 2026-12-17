@@ -14,7 +14,7 @@ The homepage stamps the everblooming sigil (`public/sigil.png`, the rose-star br
 
 ## Count
 
-KV binding `DOWNLOADS`. Create a new namespace titled `AZINTERLOCK_DOWNLOADS` and replace the placeholder id in `wrangler.toml` before deploy. The checked-in id is the all-zero placeholder `00000000000000000000000000000000`. Do not reuse another product's namespace.
+KV binding `DOWNLOADS`. The namespace titled `AZINTERLOCK_DOWNLOADS` is bound to `68972a48680445918770eae9f8d51beb`. Do not reuse another product's namespace.
 
 Key layout: `azinterlock|owner|repo|branch|fork`.
 
@@ -33,7 +33,7 @@ npm test
 npx wrangler dev
 ```
 
-Open the printed local URL. `GET /download` serves the archive from `public/`. `wrangler dev` simulates `DOWNLOADS` and does not need the live namespace id. Do not run `wrangler deploy` or `wrangler kv namespace create` from this tree until the operator replaces the placeholder id.
+Open the printed local URL. `GET /download` serves the archive from `public/`. `wrangler dev` simulates `DOWNLOADS` and does not call the live namespace. Do not run `wrangler deploy` or `wrangler kv namespace create` from this tree.
 
 Rebuild the archive from the repository root:
 
@@ -44,7 +44,7 @@ node workers/download-tracker/scripts/pack-archive.mjs
 ## Before deploy
 
 1. Cloudflare login for account `ac575a9b822bea2bed97d0ab73aed238`.
-2. Create KV namespace `AZINTERLOCK_DOWNLOADS` and replace the all-zero id. Do not copy another product's namespace id.
+2. KV namespace `AZINTERLOCK_DOWNLOADS` is bound in `wrangler.toml`. Do not copy another product's namespace id.
 3. The `AZIEL_RUNTIME` service binding expects the `aziel-runtime` Worker to already exist in that account. Without it, remove the binding; `/v1/fraggate/*` and `/v1/mesh/*` still fall back to `AZIEL_RUNTIME_ORIGIN`.
 4. `workers_dev = true` publishes `azinterlock-download-tracker.<account-subdomain>.workers.dev`. The intended host uses the `vibelock` workers.dev subdomain.
 

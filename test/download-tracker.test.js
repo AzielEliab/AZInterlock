@@ -379,15 +379,15 @@ describe("AZInterlock download tracker", () => {
     assert.equal(body.views, 0);
   });
 
-  it("keeps the KV id as the all-zero placeholder", () => {
+  it("binds DOWNLOADS to the live AZINTERLOCK_DOWNLOADS namespace", () => {
     const toml = readFileSync(WRANGLER, "utf8");
     assert.match(toml, /name = "azinterlock-download-tracker"/);
     assert.match(toml, /workers_dev = true/);
     assert.match(toml, /account_id = "ac575a9b822bea2bed97d0ab73aed238"/);
     assert.match(toml, /binding = "DOWNLOADS"/);
-    assert.match(toml, /id = "00000000000000000000000000000000"/);
+    assert.match(toml, /id = "68972a48680445918770eae9f8d51beb"/);
     assert.match(toml, /AZINTERLOCK_DOWNLOADS/);
     const kvIds = toml.split("\n").map((line) => line.trim()).filter((line) => line.startsWith("id ="));
-    assert.deepEqual(kvIds, ['id = "00000000000000000000000000000000"']);
+    assert.deepEqual(kvIds, ['id = "68972a48680445918770eae9f8d51beb"']);
   });
 });
